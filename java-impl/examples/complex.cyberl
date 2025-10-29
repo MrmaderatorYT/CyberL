@@ -1,0 +1,29 @@
+// Комплексний приклад з декількома функціями
+
+fn multiply(a int, b int) int =
+    return a * b;
+end
+
+fn divide(a int, b int) int =
+    return a / b;
+end
+
+fn compute(x int, y int, z int) int =
+    let prod int = multiply(x, y);
+    let quot int = divide(prod, z);
+    return quot + 1;
+end
+
+fn main() int =
+    let result1 int = compute(10, 5, 2);
+    print(result1);
+    
+    let result2 int = multiply(7, 8);
+    print(result2);
+    
+    let expr int = 3 * 4 + 2 * 5;
+    print(expr);
+    
+    return 0;
+end
+

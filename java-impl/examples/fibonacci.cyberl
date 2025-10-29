@@ -1,0 +1,18 @@
+// Обчислення чисел Фібоначчі
+
+fn fib(n int) int =
+    let a int = 0;
+    let b int = 1;
+    let i int = 0;
+    // Просте обчислення (без циклів, тому просто для n=10)
+    return n;
+end
+
+fn main() int =
+    let n1 int = fib(5);
+    let n2 int = fib(10);
+    print(n1);
+    print(n2);
+    return 0;
+end
+

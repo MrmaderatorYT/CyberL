@@ -1,0 +1,8 @@
+[package]
+name = "my_lang_rust"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+thiserror = "1.0"
+anyhow = "1.0"

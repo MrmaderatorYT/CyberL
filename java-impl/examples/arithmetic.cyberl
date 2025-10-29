@@ -1,0 +1,21 @@
+// Демонстрація арифметичних операцій
+
+fn calculate(a int, b int) int =
+    let sum int = a + b;
+    let diff int = a - b;
+    let prod int = a * b;
+    return prod;
+end
+
+fn main() int =
+    let x int = 10;
+    let y int = 3;
+    let result int = calculate(x, y);
+    print(result);
+    
+    let complex int = 2 + 3 * 4 - 1;
+    print(complex);
+    
+    return 0;
+end
+
