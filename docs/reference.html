@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Довідник мови - CyberL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">CyberL</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="tutorial.html">Посібник</a></li>
+                <li><a href="reference.html" class="active">Довідник</a></li>
+                <li><a href="examples.html">Приклади</a></li>
+                <li><a href="changelog.html">Changelog</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Зміст</h3>
+                <ul>
+                    <li><a href="#grammar">Граматика</a></li>
+                    <li><a href="#lexical">Лексична структура</a></li>
+                    <li><a href="#types">Типи даних</a></li>
+                    <li><a href="#expressions">Вирази</a></li>
+                    <li><a href="#statements">Оператори</a></li>
+                    <li><a href="#functions">Функції</a></li>
+                    <li><a href="#program">Структура програми</a></li>
+                    <li><a href="#builtins">Вбудовані функції</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <h1>Довідник мови CyberL</h1>
+            <p class="lead">Повний опис синтаксису та семантики мови програмування CyberL</p>
+
+            <section id="grammar">
+                <h2>Граматика</h2>
+                <p>Формальна граматика мови CyberL у нотації EBNF:</p>
+
+                <pre><code>Program     ::= Function+
+
+Function    ::= "fn" Identifier "(" Parameters? ")" Type "=" Statement* "end"
+
+Parameters  ::= Parameter ("," Parameter)*
+Parameter   ::= Identifier Type
+
+Statement   ::= LetStmt | ReturnStmt | ExprStmt
+
+LetStmt     ::= "let" Identifier Type "=" Expression ";"
+ReturnStmt  ::= "return" Expression ";"
+ExprStmt    ::= Expression ";"
+
+Expression  ::= Primary (BinOp Primary)*
+
+Primary     ::= Number
+              | Identifier
+              | Call
+              | Print
+              | "(" Expression ")"
+
+Call        ::= Identifier "(" Arguments? ")"
+Print       ::= "print" "(" Expression ")"
+
+Arguments   ::= Expression ("," Expression)*
+
+BinOp       ::= "+" | "-" | "*" | "/"
+
+Type        ::= "int"
+
+Identifier  ::= [a-zA-Z_][a-zA-Z0-9_]*
+Number      ::= [0-9]+</code></pre>
+            </section>
+
+            <section id="lexical">
+                <h2>Лексична структура</h2>
+                
+                <h3>Ключові слова</h3>
+                <p>Наступні ідентифікатори є зарезервованими ключовими словами:</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ключове слово</th>
+                            <th>Опис</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>fn</code></td>
+                            <td>Оголошення функції</td>
+                        </tr>
+                        <tr>
+                            <td><code>let</code></td>
+                            <td>Оголошення змінної</td>
+                        </tr>
+                        <tr>
+                            <td><code>return</code></td>
+                            <td>Повернення значення з функції</td>
+                        </tr>
+                        <tr>
+                            <td><code>end</code></td>
+                            <td>Кінець блоку функції</td>
+                        </tr>
+                        <tr>
+                            <td><code>int</code></td>
+                            <td>Тип цілого числа</td>
+                        </tr>
+                        <tr>
+                            <td><code>print</code></td>
+                            <td>Вбудована функція виводу</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Ідентифікатори</h3>
+                <p>Ідентифікатори використовуються для імен функцій та змінних:</p>
+                <ul>
+                    <li>Починаються з літери (a-z, A-Z) або підкреслення (_)</li>
+                    <li>Можуть містити літери, цифри та підкреслення</li>
+                    <li>Чутливі до регістру (<code>foo</code> ≠ <code>Foo</code>)</li>
+                    <li>Не можуть бути ключовими словами</li>
+                </ul>
+
+                <p><strong>Валідні ідентифікатори:</strong></p>
+                <pre><code>x
+counter
+_temp
+myVariable
+value123</code></pre>
+
+                <p><strong>Невалідні ідентифікатори:</strong></p>
+                <pre><code>123value    // починається з цифри
+my-var      // містить дефіс
+let         // ключове слово</code></pre>
+
+                <h3>Числові літерали</h3>
+                <p>CyberL підтримує десяткові цілі числа:</p>
+                <pre><code>0
+42
+1000
+999999</code></pre>
+
+                <div class="note">
+                    <strong>Примітка:</strong>
+                    Від'ємні числа записуються як унарний мінус та позитивне число: <code>-42</code>
+                    (хоча унарні оператори наразі не підтримуються синтаксисом, можна використати <code>0 - 42</code>).
+                </div>
+
+                <h3>Оператори</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Оператор</th>
+                            <th>Назва</th>
+                            <th>Пріоритет</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>*</code></td>
+                            <td>Множення</td>
+                            <td>20 (високий)</td>
+                        </tr>
+                        <tr>
+                            <td><code>/</code></td>
+                            <td>Ділення</td>
+                            <td>20 (високий)</td>
+                        </tr>
+                        <tr>
+                            <td><code>+</code></td>
+                            <td>Додавання</td>
+                            <td>10 (низький)</td>
+                        </tr>
+                        <tr>
+                            <td><code>-</code></td>
+                            <td>Віднімання</td>
+                            <td>10 (низький)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Розділювачі</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Символ</th>
+                            <th>Призначення</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>(</code> <code>)</code></td>
+                            <td>Дужки для групування та списків параметрів</td>
+                        </tr>
+                        <tr>
+                            <td><code>,</code></td>
+                            <td>Розділення елементів у списках</td>
+                        </tr>
+                        <tr>
+                            <td><code>;</code></td>
+                            <td>Завершення оператора</td>
+                        </tr>
+                        <tr>
+                            <td><code>=</code></td>
+                            <td>Присвоєння та початок тіла функції</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Пробільні символи</h3>
+                <p>Наступні символи ігноруються компілятором:</p>
+                <ul>
+                    <li>Пробіли (space)</li>
+                    <li>Табуляції (tab)</li>
+                    <li>Нові рядки (newline)</li>
+                </ul>
+
+                <h3>Коментарі</h3>
+                <p>Однорядкові коментарі починаються з <code>//</code>:</p>
+                <pre><code>// Це коментар
+let x int = 42;  // коментар після коду</code></pre>
+
+                <div class="warning">
+                    <strong>Обмеження:</strong>
+                    Багаторядкові коментарі (<code>/* ... */</code>) не підтримуються.
+                </div>
+            </section>
+
+            <section id="types">
+                <h2>Типи даних</h2>
+                <p>CyberL має статичну типізацію. Наразі підтримується один тип:</p>
+
+                <h3>int</h3>
+                <p>64-бітне ціле число зі знаком (еквівалент <code>long</code> у Java або <code>i64</code> у Rust).</p>
+                
+                <p><strong>Діапазон:</strong> від -9,223,372,036,854,775,808 до 9,223,372,036,854,775,807</p>
+
+                <p><strong>Приклад використання:</strong></p>
+                <pre><code>let x int = 42;
+let y int = -100;
+
+fn add(a int, b int) int =
+    return a + b;
+end</code></pre>
+            </section>
+
+            <section id="expressions">
+                <h2>Вирази</h2>
+                <p>Вирази обчислюються до значення певного типу.</p>
+
+                <h3>Числові літерали</h3>
+                <pre><code>42
+0
+999</code></pre>
+
+                <h3>Ідентифікатори (змінні)</h3>
+                <pre><code>x
+counter
+myVariable</code></pre>
+
+                <h3>Бінарні операції</h3>
+                <p>Арифметичні операції над двома виразами:</p>
+                <pre><code>a + b      // Додавання
+a - b      // Віднімання
+a * b      // Множення
+a / b      // Ділення (цілочисельне)</code></pre>
+
+                <div class="note">
+                    <strong>Примітка:</strong>
+                    Ділення є цілочисельним. Наприклад, <code>7 / 2</code> дорівнює <code>3</code>, а не <code>3.5</code>.
+                </div>
+
+                <h3>Групування дужками</h3>
+                <pre><code>(2 + 3) * 4    // = 20
+2 + (3 * 4)    // = 14</code></pre>
+
+                <h3>Виклики функцій</h3>
+                <pre><code>add(1, 2)
+calculate(x, y, z)</code></pre>
+
+                <h3>Пріоритет операторів</h3>
+                <p>Від найвищого до найнижчого:</p>
+                <ol>
+                    <li>Дужки <code>()</code></li>
+                    <li>Виклики функцій</li>
+                    <li>Множення <code>*</code> та ділення <code>/</code></li>
+                    <li>Додавання <code>+</code> та віднімання <code>-</code></li>
+                </ol>
+
+                <h3>Асоціативність</h3>
+                <p>Всі бінарні оператори є лівоасоціативними:</p>
+                <pre><code>10 - 5 - 2    // = (10 - 5) - 2 = 3
+10 / 5 / 2    // = (10 / 5) / 2 = 1</code></pre>
+            </section>
+
+            <section id="statements">
+                <h2>Оператори</h2>
+                <p>Оператори виконують дії, але не повертають значення.</p>
+
+                <h3>Оголошення змінної (let)</h3>
+                <p><strong>Синтаксис:</strong></p>
+                <pre><code>let ім'я тип = вираз;</code></pre>
+
+                <p><strong>Приклади:</strong></p>
+                <pre><code>let x int = 10;
+let sum int = a + b;
+let result int = calculate(x, y);</code></pre>
+
+                <p><strong>Правила:</strong></p>
+                <ul>
+                    <li>Тип повинен бути вказаний явно</li>
+                    <li>Змінна повинна бути ініціалізована</li>
+                    <li>Тип виразу повинен відповідати оголошеному типу</li>
+                    <li>Змінна видима тільки після її оголошення</li>
+                </ul>
+
+                <h3>Повернення значення (return)</h3>
+                <p><strong>Синтаксис:</strong></p>
+                <pre><code>return вираз;</code></pre>
+
+                <p><strong>Приклади:</strong></p>
+                <pre><code>return 0;
+return x + y;
+return calculate(a, b);</code></pre>
+
+                <p><strong>Правила:</strong></p>
+                <ul>
+                    <li>Кожна функція повинна містити оператор <code>return</code></li>
+                    <li>Тип виразу повинен відповідати типу повернення функції</li>
+                    <li><code>return</code> завершує виконання функції</li>
+                </ul>
+
+                <h3>Вираз як оператор</h3>
+                <p>Вираз може використовуватись як оператор (зазвичай для виклику функцій):</p>
+                <pre><code>print(42);
+print(x + y);</code></pre>
+            </section>
+
+            <section id="functions">
+                <h2>Функції</h2>
+                
+                <h3>Оголошення функції</h3>
+                <p><strong>Синтаксис:</strong></p>
+                <pre><code>fn ім'я(параметри) тип_повернення =
+    оператори
+end</code></pre>
+
+                <p><strong>Приклад:</strong></p>
+                <pre><code>fn add(a int, b int) int =
+    let sum int = a + b;
+    return sum;
+end</code></pre>
+
+                <h3>Параметри</h3>
+                <p>Параметри розділяються комами, кожен має тип:</p>
+                <pre><code>fn noParams() int =
+    return 42;
+end
+
+fn oneParam(x int) int =
+    return x * 2;
+end
+
+fn multipleParams(a int, b int, c int) int =
+    return a + b + c;
+end</code></pre>
+
+                <h3>Тип повернення</h3>
+                <p>Всі функції повинні мати тип повернення (наразі тільки <code>int</code>):</p>
+                <pre><code>fn calculate() int =
+    return 100;
+end</code></pre>
+
+                <h3>Тіло функції</h3>
+                <p>Тіло функції містить послідовність операторів між <code>=</code> та <code>end</code>:</p>
+                <pre><code>fn example(x int) int =
+    let a int = x + 10;
+    let b int = a * 2;
+    print(b);
+    return b;
+end</code></pre>
+
+                <h3>Виклик функції</h3>
+                <p>Функції викликаються за іменем з аргументами в дужках:</p>
+                <pre><code>let result int = add(5, 3);
+print(calculate(x, y, z));</code></pre>
+
+                <div class="warning">
+                    <strong>Важливо:</strong>
+                    Функція повинна бути оголошена до її виклику (порядок має значення).
+                </div>
+            </section>
+
+            <section id="program">
+                <h2>Структура програми</h2>
+                
+                <h3>Програма</h3>
+                <p>Програма на CyberL складається з одного або більше оголошень функцій:</p>
+                <pre><code>fn helper(x int) int =
+    return x * 2;
+end
+
+fn main() int =
+    let result int = helper(21);
+    print(result);
+    return 0;
+end</code></pre>
+
+                <h3>Функція main</h3>
+                <p>Кожна програма <strong>повинна</strong> містити функцію <code>main</code>:</p>
+                <ul>
+                    <li>Ім'я: <code>main</code></li>
+                    <li>Параметри: немає</li>
+                    <li>Тип повернення: <code>int</code></li>
+                </ul>
+
+                <pre><code>fn main() int =
+    // ваш код
+    return 0;
+end</code></pre>
+
+                <div class="note">
+                    <strong>Конвенція:</strong>
+                    Повернення <code>0</code> з <code>main</code> означає успішне виконання програми.
+                </div>
+
+                <h3>Порядок функцій</h3>
+                <p>Функції повинні бути оголошені перед використанням:</p>
+                
+                <p><strong>✅ Правильно:</strong></p>
+                <pre><code>fn helper() int =
+    return 42;
+end
+
+fn main() int =
+    let x int = helper();  // helper вже оголошена
+    return 0;
+end</code></pre>
+
+                <p><strong>❌ Неправильно:</strong></p>
+                <pre><code>fn main() int =
+    let x int = helper();  // Помилка: helper ще не оголошена
+    return 0;
+end
+
+fn helper() int =
+    return 42;
+end</code></pre>
+            </section>
+
+            <section id="builtins">
+                <h2>Вбудовані функції</h2>
+
+                <h3>print</h3>
+                <p>Виводить ціле число на стандартний вивід з переходом на новий рядок.</p>
+
+                <p><strong>Сигнатура:</strong></p>
+                <pre><code>print(value int)</code></pre>
+
+                <p><strong>Параметри:</strong></p>
+                <ul>
+                    <li><code>value</code> — ціле число для виведення</li>
+                </ul>
+
+                <p><strong>Приклади:</strong></p>
+                <pre><code>print(42);
+print(x + y);
+print(calculate(10, 20));</code></pre>
+
+                <p><strong>Вивід:</strong></p>
+                <pre><code>42
+30
+200</code></pre>
+            </section>
+
+            <section id="type-system">
+                <h2>Система типів</h2>
+                
+                <h3>Статична типізація</h3>
+                <p>CyberL використовує статичну типізацію — всі типи перевіряються під час компіляції.</p>
+
+                <h3>Правила типізації</h3>
+                <ul>
+                    <li>Кожна змінна та параметр повинні мати явно вказаний тип</li>
+                    <li>Тип виразу визначається автоматично</li>
+                    <li>Присвоєння перевіряються на відповідність типів</li>
+                    <li>Аргументи функцій повинні відповідати типам параметрів</li>
+                </ul>
+
+                <h3>Помилки типів</h3>
+                <p>Компілятор видає помилку при невідповідності типів:</p>
+
+                <pre><code>// Помилка: невідповідність типів у присвоєнні
+let x int = someFunction();  // якщо someFunction не повертає int
+
+// Помилка: неправильні аргументи
+let result int = add(1, 2, 3);  // якщо add приймає тільки 2 параметри</code></pre>
+            </section>
+
+            <section id="limitations">
+                <h2>Обмеження</h2>
+                <p>Поточна версія CyberL має наступні обмеження:</p>
+
+                <ul>
+                    <li>Підтримується лише тип <code>int</code></li>
+                    <li>Немає булевого типу та умовних операторів</li>
+                    <li>Немає циклів</li>
+                    <li>Немає масивів чи структур даних</li>
+                    <li>Немає рядків (strings)</li>
+                    <li>Змінні є незмінними (immutable)</li>
+                    <li>Немає рекурсії (буде нескінченна петля)</li>
+                    <li>Немає операторів порівняння</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>Майбутнє:</strong>
+                    Ці обмеження можуть бути знятіу майбутніх версіях мови.
+                </div>
+            </section>
+
+            <section id="errors">
+                <h2>Обробка помилок</h2>
+                
+                <h3>Типи помилок</h3>
+                
+                <h4>Лексичні помилки</h4>
+                <p>Виникають при зустрічі невідомих символів:</p>
+                <pre><code>Error: Unknown character '@' at line 3, column 5</code></pre>
+
+                <h4>Синтаксичні помилки</h4>
+                <p>Виникають при порушенні граматики:</p>
+                <pre><code>Error: Expected ';' but got 'end'
+Error: Unexpected token: PLUS</code></pre>
+
+                <h4>Помилки типів</h4>
+                <p>Виникають при невідповідності типів:</p>
+                <pre><code>Error: main function not found
+Error: Unknown function: foo
+Error: Wrong argument types for function bar</code></pre>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 CyberL. Ліцензія MIT.</p>
+            <p>Створено з ❤️ для вивчення компіляторів</p>
+        </div>
+    </footer>
+</body>
+</html>
+

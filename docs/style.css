@@ -1,0 +1,539 @@
+/* ========== Загальні стилі (Rust style) ========== */
+:root {
+    --primary-color: #f74c00;
+    --primary-dark: #ce3f02;
+    --secondary-color: #4e8bca;
+    --bg-color: #353535;
+    --content-bg: #2a2a2a;
+    --text-color: #ddd;
+    --text-light: #c5c5c5;
+    --code-bg: #1e1e1e;
+    --code-border: #4e4e4e;
+    --border-color: #4e4e4e;
+    --sidebar-bg: #f5f5f5;
+    --sidebar-text: #333;
+    --link-color: #4e8bca;
+    --link-hover: #f74c00;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Source Sans Pro', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
+/* ========== Навігація (Rust style) ========== */
+.navbar {
+    background-color: var(--content-bg);
+    color: var(--text-color);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 1px 0 var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.logo a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 1.8rem;
+    font-weight: 700;
+    padding: 1rem 0;
+    display: block;
+    font-family: 'Fira Sans', sans-serif;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 0;
+}
+
+.nav-links li a {
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 1.2rem 1.5rem;
+    display: block;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.nav-links li a:hover {
+    color: var(--primary-color);
+    background-color: rgba(247, 76, 0, 0.1);
+}
+
+.nav-links li a.active {
+    color: var(--primary-color);
+    background-color: rgba(247, 76, 0, 0.15);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+/* ========== Контейнер ========== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    min-height: calc(100vh - 200px);
+}
+
+/* ========== Бічна панель (Rust style) ========== */
+.sidebar {
+    background-color: var(--sidebar-bg);
+    padding: 1.5rem;
+    border-radius: 0;
+    height: fit-content;
+    position: sticky;
+    top: 80px;
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar-section {
+    margin-bottom: 2rem;
+}
+
+.sidebar-section:last-child {
+    margin-bottom: 0;
+}
+
+.sidebar-section h3 {
+    color: var(--sidebar-text);
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar-section ul {
+    list-style: none;
+}
+
+.sidebar-section ul li {
+    margin: 0.2rem 0;
+}
+
+.sidebar-section ul li a {
+    color: var(--sidebar-text);
+    text-decoration: none;
+    display: block;
+    padding: 0.4rem 0.6rem;
+    border-radius: 3px;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+.sidebar-section ul li a:hover {
+    background-color: rgba(247, 76, 0, 0.1);
+    color: var(--primary-color);
+    padding-left: 1rem;
+}
+
+/* ========== Основний контент (Rust style) ========== */
+.content {
+    background-color: var(--content-bg);
+    padding: 2.5rem;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ========== Hero секція (Rust style) ========== */
+#hero {
+    text-align: center;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 3rem;
+}
+
+#hero h1 {
+    font-size: 4rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-weight: 700;
+    font-family: 'Fira Sans', sans-serif;
+}
+
+#hero .lead {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* ========== Кнопки (Rust style) ========== */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(247, 76, 0, 0.3);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* ========== Секції (Rust style) ========== */
+section {
+    margin-bottom: 3rem;
+}
+
+section:last-child {
+    margin-bottom: 0;
+}
+
+section h2 {
+    color: var(--text-color);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 600;
+}
+
+section h3 {
+    color: var(--text-color);
+    font-size: 1.4rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+section h4 {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+}
+
+section p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+    color: var(--text-light);
+}
+
+section ul {
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+}
+
+section ol {
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+}
+
+section li {
+    margin-bottom: 0.5rem;
+    color: var(--text-light);
+}
+
+section a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+section a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+}
+
+/* ========== Info Grid (Rust style) ========== */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.info-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    transition: all 0.2s;
+}
+
+.info-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(247, 76, 0, 0.2);
+}
+
+.info-card h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+    font-size: 1.3rem;
+}
+
+.info-card p {
+    color: var(--text-light);
+}
+
+/* ========== Список можливостей (Rust style) ========== */
+.feature-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.feature-list li {
+    padding: 0.5rem 0;
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+.lead {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+/* ========== Код (Rust style) ========== */
+code {
+    background-color: var(--code-bg);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    font-family: 'Fira Code', 'Source Code Pro', 'Consolas', 'Monaco', monospace;
+    font-size: 0.9em;
+    color: #dca3a3;
+    border: 1px solid var(--code-border);
+}
+
+pre {
+    background-color: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+pre code {
+    background-color: transparent;
+    padding: 0;
+    color: #ddd;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    border: none;
+}
+
+/* ========== Картки (Rust style) ========== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.card {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    text-decoration: none;
+    color: var(--text-color);
+    transition: all 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(247, 76, 0, 0.2);
+    border-color: var(--primary-color);
+    background-color: rgba(247, 76, 0, 0.05);
+}
+
+.card h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.card p {
+    margin-bottom: 0;
+    color: var(--text-light);
+}
+
+/* ========== Таблиці (Rust style) ========== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: rgba(247, 76, 0, 0.2);
+    color: var(--text-color);
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+td {
+    color: var(--text-light);
+}
+
+tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========== Примітки (Rust style) ========== */
+.note, .warning, .tip {
+    padding: 1rem 1.5rem;
+    border-radius: 4px;
+    margin: 1.5rem 0;
+    border-left: 4px solid;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.note {
+    border-color: #4e8bca;
+    background-color: rgba(78, 139, 202, 0.1);
+}
+
+.note strong {
+    color: #4e8bca;
+}
+
+.warning {
+    border-color: #ffc107;
+    background-color: rgba(255, 193, 7, 0.1);
+}
+
+.warning strong {
+    color: #ffc107;
+}
+
+.tip {
+    border-color: #51cf66;
+    background-color: rgba(81, 207, 102, 0.1);
+}
+
+.tip strong {
+    color: #51cf66;
+}
+
+.note strong, .warning strong, .tip strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.note p, .warning p, .tip p {
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+/* ========== Footer (Rust style) ========== */
+footer {
+    background-color: var(--content-bg);
+    color: var(--text-light);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-container p {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 200px 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+    
+    .sidebar {
+        position: static;
+        margin-bottom: 2rem;
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+    }
+    
+    #hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    #hero .lead {
+        font-size: 1.2rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .info-grid, .cards {
+        grid-template-columns: 1fr;
+    }
+}
+

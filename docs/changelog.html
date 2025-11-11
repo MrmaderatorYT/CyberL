@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Історія змін - CyberL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">CyberL</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="tutorial.html">Посібник</a></li>
+                <li><a href="reference.html">Довідник</a></li>
+                <li><a href="examples.html">Приклади</a></li>
+                <li><a href="changelog.html" class="active">Changelog</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Версії</h3>
+                <ul>
+                    <li><a href="#v1.1.0">1.1.0</a></li>
+                    <li><a href="#v1.0.0">1.0.0 (Java)</a></li>
+                    <li><a href="#v0.9.0">0.9.0 (Rust)</a></li>
+                    <li><a href="#v0.5.0">0.5.0 (Початок)</a></li>
+                    <li><a href="#future">Майбутнє</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <h1>Історія змін CyberL</h1>
+            <p class="lead">Хронологія розробки та вдосконалення мови програмування CyberL</p>
+
+            <section id="v1.0.0">
+                <h2>Версія 1.0.0 — Java реалізація <span style="color: var(--primary-color);">2025-11-11</span></h2>
+                
+                <div class="note">
+                    <strong>✨ Перший стабільний реліз Java версії</strong>
+                    <p>Повна Java реалізація компілятора CyberL з нуля, функціонально еквівалентна Rust версії.</p>
+                </div>
+
+                <h3>Додано</h3>
+                
+                <h4>Основні компоненти</h4>
+                <ul>
+                    <li>✅ <code>Token.java</code> — система токенів з підтримкою позицій</li>
+                    <li>✅ <code>Lexer.java</code> — лексичний аналізатор з коментарями</li>
+                    <li>✅ <code>AST.java</code> — абстрактне синтаксичне дерево з Visitor Pattern</li>
+                    <li>✅ <code>Parser.java</code> — синтаксичний аналізатор з Pratt parsing</li>
+                    <li>✅ <code>TypeChecker.java</code> — строга перевірка типів</li>
+                    <li>✅ <code>CodeGenerator.java</code> — генератор чистого C коду</li>
+                    <li>✅ <code>ParseException.java</code> — система виключень</li>
+                    <li>✅ <code>Main.java</code> — CLI інтерфейс</li>
+                </ul>
+
+                <h4>Інфраструктура</h4>
+                <ul>
+                    <li>✅ <code>pom.xml</code> — Maven конфігурація</li>
+                    <li>✅ <code>compile.sh</code> — скрипт автоматичної компіляції</li>
+                    <li>✅ JAR з усіма залежностями для розповсюдження</li>
+                </ul>
+
+                <h4>Документація</h4>
+                <ul>
+                    <li>✅ <code>README.md</code> — повна документація Java версії</li>
+                    <li>✅ <code>COMPARISON.md</code> — детальне порівняння Rust vs Java</li>
+                    <li>✅ <code>FEATURES.md</code> — опис всіх можливостей</li>
+                    <li>✅ <code>CHANGELOG.md</code> — історія змін</li>
+                </ul>
+
+                <h4>Приклади</h4>
+                <ul>
+                    <li>✅ <code>examples/arithmetic.cyberl</code> — арифметичні операції</li>
+                    <li>✅ <code>examples/fibonacci.cyberl</code> — структура програми</li>
+                    <li>✅ <code>examples/complex.cyberl</code> — складні обчислення</li>
+                </ul>
+
+                <h3>Можливості</h3>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>📝 Синтаксис</h3>
+                        <ul style="font-size: 0.95rem;">
+                            <li>Функції з параметрами</li>
+                            <li>Локальні змінні</li>
+                            <li>Тип <code>int</code></li>
+                            <li>Коментарі <code>//</code></li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>🔢 Операції</h3>
+                        <ul style="font-size: 0.95rem;">
+                            <li>Додавання <code>+</code></li>
+                            <li>Віднімання <code>-</code></li>
+                            <li>Множення <code>*</code></li>
+                            <li>Ділення <code>/</code></li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>🛠️ Компілятор</h3>
+                        <ul style="font-size: 0.95rem;">
+                            <li>Pratt parsing</li>
+                            <li>Перевірка типів</li>
+                            <li>Генерація C коду</li>
+                            <li>Повідомлення про помилки</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>📊 Метрики</h3>
+                        <ul style="font-size: 0.95rem;">
+                            <li>~885 рядків коду</li>
+                            <li>~2 сек збірка</li>
+                            <li>~10 KB JAR</li>
+                            <li>0 залежностей</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Тестування</h3>
+                <ul>
+                    <li>✅ Успішно скомпільовано всі тестові програми</li>
+                    <li>✅ Згенерований C код ідентичний Rust версії</li>
+                    <li>✅ Всі згенеровані програми виконуються коректно</li>
+                    <li>✅ Повідомлення про помилки працюють правильно</li>
+                </ul>
+
+                <h3>Сумісність</h3>
+                <ul>
+                    <li>✅ Повна функціональна еквівалентність Rust версії</li>
+                    <li>✅ Генерує ідентичний C код</li>
+                    <li>✅ Підтримує ті самі файли <code>.ml</code>/<code>.cyberl</code></li>
+                </ul>
+            </section>
+
+            <section id="v1.1.0">
+                <h2>Версія 1.1.0 — Rust: Булеві типи та if-else <span style="color: var(--primary-color);">2025-11-11</span></h2>
+                
+                <div class="tip">
+                    <strong>🎉 Великі нові можливості!</strong>
+                    <p>Додано підтримку булевого типу, операторів порівняння та умовних операторів if-else!</p>
+                </div>
+
+                <h3>Додано</h3>
+
+                <h4>Булевий тип</h4>
+                <ul>
+                    <li>✅ Новий тип <code>bool</code> з літералами <code>true</code> та <code>false</code></li>
+                    <li>✅ Булеві змінні: <code>let is_valid bool = true;</code></li>
+                    <li>✅ Булеві параметри та повернення функцій</li>
+                </ul>
+
+                <h4>Оператори порівняння</h4>
+                <ul>
+                    <li>✅ Рівність: <code>==</code></li>
+                    <li>✅ Нерівність: <code>!=</code></li>
+                    <li>✅ Менше: <code>&lt;</code></li>
+                    <li>✅ Менше або дорівнює: <code>&lt;=</code></li>
+                    <li>✅ Більше: <code>&gt;</code></li>
+                    <li>✅ Більше або дорівнює: <code>&gt;=</code></li>
+                </ul>
+
+                <h4>Умовний оператор if-else</h4>
+                <ul>
+                    <li>✅ Синтаксис: <code>if condition then ... else ... end</code></li>
+                    <li>✅ Вкладені if-else конструкції</li>
+                    <li>✅ Опціональний else блок</li>
+                </ul>
+
+                <h3>Приклад</h3>
+                <pre><code>fn max(a int, b int) int =
+    if a > b then
+        return a;
+    else
+        return b;
+    end
+end
+
+fn is_positive(x int) bool =
+    return x > 0;
+end
+
+fn main() int =
+    let x int = 10;
+    let maximum int = max(x, 5);
+    print(maximum);  // 10
+    
+    if is_positive(x) then
+        print(1);  // 1
+    end
+    
+    return 0;
+end</code></pre>
+
+                <h3>Покращення</h3>
+                <ul>
+                    <li>📊 Покращена система пріоритетів операторів</li>
+                    <li>🔍 Кращі повідомлення про помилки типів</li>
+                    <li>📝 Підтримка складніших програм з умовами</li>
+                    <li>✨ Bool в C представлений як int (0/1)</li>
+                </ul>
+
+                <h3>Технічні деталі</h3>
+                <ul>
+                    <li><code>Expr::BinOp</code> тепер використовує <code>String</code> для операторів</li>
+                    <li>Додано <code>Stmt::If</code> з підтримкою else</li>
+                    <li>Typecheck перевіряє, що if-умова має тип bool</li>
+                    <li>Генератор коду підтримує вкладені блоки</li>
+                </ul>
+            </section>
+
+            <section id="v0.9.0">
+                <h2>Версія 0.9.0 — Rust реалізація <span style="color: var(--primary-color);">2025-10-01</span></h2>
+                
+                <div class="note">
+                    <strong>🦀 Стабільна Rust версія</strong>
+                    <p>Оригінальна реалізація компілятора на Rust з повною підтримкою основних можливостей.</p>
+                </div>
+
+                <h3>Додано</h3>
+
+                <h4>Основні компоненти</h4>
+                <ul>
+                    <li>✅ <code>token.rs</code> — визначення токенів</li>
+                    <li>✅ <code>lexer.rs</code> — лексичний аналіз</li>
+                    <li>✅ <code>ast.rs</code> — структури AST</li>
+                    <li>✅ <code>parser.rs</code> — синтаксичний розбір</li>
+                    <li>✅ <code>typecheck.rs</code> — перевірка типів</li>
+                    <li>✅ <code>codegen.rs</code> — генерація коду</li>
+                    <li>✅ <code>errors.rs</code> — обробка помилок</li>
+                    <li>✅ <code>main.rs</code> — головний модуль</li>
+                </ul>
+
+                <h4>Особливості Rust версії</h4>
+                <ul>
+                    <li>Pattern matching для обробки AST</li>
+                    <li>Result<T, E> для надійної обробки помилок</li>
+                    <li>Ownership system для безпеки пам'яті</li>
+                    <li>Zero-cost abstractions</li>
+                    <li>Швидка компіляція у C код</li>
+                </ul>
+
+                <h3>Продуктивність</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Метрика</th>
+                            <th>Значення</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Розмір бінарника</td>
+                            <td>~2 MB (release)</td>
+                        </tr>
+                        <tr>
+                            <td>Час компіляції малої програми</td>
+                            <td>&lt; 10 мс</td>
+                        </tr>
+                        <tr>
+                            <td>Використання пам'яті</td>
+                            <td>~5 MB</td>
+                        </tr>
+                        <tr>
+                            <td>Залежності</td>
+                            <td>2 (thiserror, anyhow)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="v0.5.0">
+                <h2>Версія 0.5.0 — Початок проекту <span style="color: var(--primary-color);">2025-09-15</span></h2>
+                
+                <div class="tip">
+                    <strong>🌱 Перша робоча версія</strong>
+                    <p>Базова імплементація компілятора з мінімальною функціональністю.</p>
+                </div>
+
+                <h3>Додано</h3>
+                <ul>
+                    <li>✅ Базовий лексер для токенізації</li>
+                    <li>✅ Простий парсер без пріоритетів операторів</li>
+                    <li>✅ Генерація C коду без оптимізацій</li>
+                    <li>✅ Підтримка тільки цілих чисел</li>
+                    <li>✅ Функція <code>main</code></li>
+                    <li>✅ Базові арифметичні операції</li>
+                </ul>
+
+                <h3>Обмеження</h3>
+                <ul>
+                    <li>❌ Немає перевірки типів</li>
+                    <li>❌ Немає обробки помилок</li>
+                    <li>❌ Фіксовані пріоритети операторів</li>
+                    <li>❌ Немає підтримки коментарів</li>
+                </ul>
+            </section>
+
+            <section id="future">
+                <h2>Майбутні плани</h2>
+
+                <h3>Версія 1.1.0 (випущено!) ✅</h3>
+                <ul>
+                    <li>✅ Булевий тип <code>bool</code> з <code>true</code>/<code>false</code></li>
+                    <li>✅ Оператори порівняння (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>)</li>
+                    <li>✅ Умовний оператор <code>if-else</code></li>
+                    <li>✅ Веб-документація у стилі Rust docs</li>
+                </ul>
+
+                <h3>Версія 1.2.0 (заплановано)</h3>
+                <ul>
+                    <li>[ ] Логічні оператори (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>)</li>
+                    <li>[ ] Унарні оператори (<code>-</code>, <code>!</code>)</li>
+                    <li>[ ] Покращені повідомлення про помилки з кольором</li>
+                    <li>[ ] Unit тести</li>
+                </ul>
+
+                <h3>Версія 1.3.0 (заплановано)</h3>
+                <ul>
+                    <li>[ ] Цикл <code>while</code></li>
+                    <li>[ ] Масиви фіксованого розміру</li>
+                    <li>[ ] Індексація масивів</li>
+                    <li>[ ] Довжина масиву</li>
+                </ul>
+
+                <h3>Версія 2.0.0 (у планах)</h3>
+                <ul>
+                    <li>[ ] Рядковий тип <code>string</code></li>
+                    <li>[ ] Структури даних <code>struct</code></li>
+                    <li>[ ] Вказівники та референси</li>
+                    <li>[ ] Модульна система</li>
+                    <li>[ ] Стандартна бібліотека</li>
+                    <li>[ ] Рекурсія</li>
+                </ul>
+
+                <h3>Довгострокові цілі 🎯</h3>
+                <ul>
+                    <li>[ ] Self-hosting компілятор (компілятор, написаний на CyberL)</li>
+                    <li>[ ] LLVM backend для кращої оптимізації</li>
+                    <li>[ ] Підтримка різних платформ</li>
+                    <li>[ ] Пакетний менеджер</li>
+                    <li>[ ] IDE plugins (VS Code, IntelliJ)</li>
+                    <li>[ ] LSP (Language Server Protocol)</li>
+                </ul>
+            </section>
+
+            <section id="philosophy">
+                <h2>Філософія розробки</h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>🎓 Навчальна</h3>
+                        <p>CyberL створена як освітній проект для вивчення принципів побудови компіляторів.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🔍 Простота</h3>
+                        <p>Мінімалістичний синтаксис та зрозуміла архітектура компілятора.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🔄 Дві реалізації</h3>
+                        <p>Rust та Java версії демонструють різні підходи до розробки компіляторів.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🚀 Розширюваність</h3>
+                        <p>Легко додавати нові можливості завдяки чіткій архітектурі.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contributors">
+                <h2>Подяки</h2>
+                <ul>
+                    <li>🦀 <strong>Rust Community</strong> — за чудову екосистему та інструменти</li>
+                    <li>☕ <strong>Java Community</strong> — за стабільність та зрілість платформи</li>
+                    <li>📚 <strong>Crafting Interpreters</strong> — за натхнення та освітні матеріали</li>
+                    <li>🎨 <strong>Rust Documentation</strong> — за дизайн цієї документації</li>
+                    <li>💡 <strong>Pratt Parsing</strong> — за елегантний алгоритм розбору виразів</li>
+                </ul>
+            </section>
+
+            <section id="stats">
+                <h2>Статистика проекту</h2>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Компонент</th>
+                            <th>Rust</th>
+                            <th>Java</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Рядків коду</td>
+                            <td>~600</td>
+                            <td>~885</td>
+                        </tr>
+                        <tr>
+                            <td>Файлів</td>
+                            <td>9</td>
+                            <td>8</td>
+                        </tr>
+                        <tr>
+                            <td>Час розробки</td>
+                            <td>~3 дні</td>
+                            <td>~2 дні</td>
+                        </tr>
+                        <tr>
+                            <td>Залежностей</td>
+                            <td>2</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>Розмір бінарника</td>
+                            <td>~2 MB</td>
+                            <td>~10 KB (+ JVM)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 CyberL. Ліцензія MIT.</p>
+            <p>Створено з ❤️ для вивчення компіляторів</p>
+        </div>
+    </footer>
+</body>
+</html>
+

@@ -1,8 +1,9 @@
 #[derive(Debug, Clone)]
 pub enum Expr {
     Int(i64),
+    Bool(bool),
     Ident(String),
-    BinOp{ op: char, lhs: Box<Expr>, rhs: Box<Expr> },
+    BinOp{ op: String, lhs: Box<Expr>, rhs: Box<Expr> }, // op: "+", "-", "*", "/", "==", "!=", "<", "<=", ">", ">="
     Call{ name: String, args: Vec<Expr> },
 }
 
@@ -11,6 +12,7 @@ pub enum Stmt {
     Let{ name: String, ty: String, init: Expr },
     Return{ expr: Expr },
     ExprStmt{ expr: Expr },
+    If{ cond: Expr, then_body: Vec<Stmt>, else_body: Option<Vec<Stmt>> },
 }
 
 #[derive(Debug, Clone)]

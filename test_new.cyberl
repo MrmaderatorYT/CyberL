@@ -1,0 +1,58 @@
+// Тестування нових можливостей CyberL 1.1.0
+// Булевий тип, оператори порівняння та if-else
+
+fn max(a int, b int) int =
+    if a > b then
+        return a;
+    else
+        return b;
+    end
+end
+
+fn is_positive(x int) bool =
+    return x > 0;
+end
+
+fn abs(x int) int =
+    if x < 0 then
+        return 0 - x;
+    else
+        return x;
+    end
+end
+
+fn main() int =
+    let x int = 10;
+    let y int = 20;
+    
+    // Тест max
+    let maximum int = max(x, y);
+    print(maximum);  // Виведе: 20
+    
+    // Тест булевих значень
+    let is_pos bool = is_positive(x);
+    if is_pos then
+        print(1);  // Виведе: 1 (true)
+    else
+        print(0);
+    end
+    
+    // Тест abs
+    let neg int = 0 - 15;
+    let absolute int = abs(neg);
+    print(absolute);  // Виведе: 15
+    
+    // Тест операторів порівняння
+    let equal bool = x == 10;
+    if equal then
+        print(100);  // Виведе: 100
+    end
+    
+    let not_equal bool = x != y;
+    if not_equal then
+        print(200);  // Виведе: 200
+    end
+    
+    return 0;
+end
+

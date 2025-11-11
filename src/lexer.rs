@@ -85,7 +85,13 @@ impl<'a> Lexer<'a> {
                 "return" => TokenKind::KwReturn,
                 "end" => TokenKind::KwEnd,
                 "int" => TokenKind::KwInt,
+                "bool" => TokenKind::KwBool,
+                "true" => TokenKind::KwTrue,
+                "false" => TokenKind::KwFalse,
                 "print" => TokenKind::KwPrint,
+                "if" => TokenKind::KwIf,
+                "else" => TokenKind::KwElse,
+                "then" => TokenKind::KwThen,
                 _ => TokenKind::Ident(s),
             };
             return Ok(Token::new(kind, line, col));
@@ -103,14 +109,45 @@ impl<'a> Lexer<'a> {
             return Ok(Token::new(TokenKind::Number(v), line, col));
         }
 
-        // single-char tokens
+        // single or double-char tokens
         self.bump();
         let kind = match ch {
             '(' => TokenKind::LParen,
             ')' => TokenKind::RParen,
             ',' => TokenKind::Comma,
             ';' => TokenKind::Semi,
-            '=' => TokenKind::Eq,
+            '=' => {
+                if self.peek() == Some('=') {
+                    self.bump();
+                    TokenKind::EqEq
+                } else {
+                    TokenKind::Eq
+                }
+            }
+            '!' => {
+                if self.peek() == Some('=') {
+                    self.bump();
+                    TokenKind::NotEq
+                } else {
+                    return Err(ParseError::LexError(format!("Unexpected '!', expected '!='")));
+                }
+            }
+            '<' => {
+                if self.peek() == Some('=') {
+                    self.bump();
+                    TokenKind::Le
+                } else {
+                    TokenKind::Lt
+                }
+            }
+            '>' => {
+                if self.peek() == Some('=') {
+                    self.bump();
+                    TokenKind::Ge
+                } else {
+                    TokenKind::Gt
+                }
+            }
             '+' => TokenKind::Plus,
             '-' => TokenKind::Minus,
             '*' => TokenKind::Mul,

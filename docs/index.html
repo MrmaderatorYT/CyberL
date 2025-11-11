@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberL - Документація</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">CyberL</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Головна</a></li>
+                <li><a href="tutorial.html">Посібник</a></li>
+                <li><a href="reference.html">Довідник</a></li>
+                <li><a href="examples.html">Приклади</a></li>
+                <li><a href="changelog.html">Changelog</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Загальне</h3>
+                <ul>
+                    <li><a href="#about">Про мову</a></li>
+                    <li><a href="#features">Можливості</a></li>
+                    <li><a href="#install">Встановлення</a></li>
+                    <li><a href="#quickstart">Швидкий старт</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h3>Реалізації</h3>
+                <ul>
+                    <li><a href="#rust">Rust версія</a></li>
+                    <li><a href="#java">Java версія</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <section id="hero">
+                <h1>CyberL</h1>
+                <p class="lead">Проста мова програмування з компілятором у C</p>
+                <div class="hero-buttons">
+                    <a href="tutorial.html" class="btn btn-primary">Почати навчання</a>
+                    <a href="reference.html" class="btn btn-secondary">Довідник мови</a>
+                </div>
+            </section>
+
+            <section id="about">
+                <h2>Про CyberL</h2>
+                <p>CyberL — це проста, але потужна мова програмування, яка компілюється в C код. 
+                   Проєкт демонструє класичну архітектуру компілятора і містить дві повноцінні реалізації.</p>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>🚀 Швидка</h3>
+                        <p>Компілюється в оптимізований C код через GCC</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>📚 Проста</h3>
+                        <p>Мінімалістичний синтаксис, легко вивчити</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🔧 Дві реалізації</h3>
+                        <p>Rust та Java версії компілятора</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>💡 Навчальна</h3>
+                        <p>Ідеальна для вивчення основ компіляторів</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="features">
+                <h2>Можливості мови</h2>
+                <ul class="feature-list">
+                    <li>✅ Функції з параметрами та типами повернення</li>
+                    <li>✅ Локальні змінні з оголошенням <code>let</code></li>
+                    <li>✅ Тип <code>int</code> для цілих чисел</li>
+                    <li>✅ Арифметичні операції: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></li>
+                    <li>✅ Виклики функцій з аргументами</li>
+                    <li>✅ Вбудована функція <code>print()</code> для виводу</li>
+                    <li>✅ Коментарі: <code>// коментар</code></li>
+                    <li>✅ Статична перевірка типів</li>
+                </ul>
+            </section>
+
+            <section id="example">
+                <h2>Приклад коду</h2>
+                <pre><code>// Проста програма на CyberL
+fn add(a int, b int) int =
+    return a + b;
+end
+
+fn main() int =
+    let x int = add(1, 1);
+    let y int = add(x, 3);
+    print(y);  // Виведе: 5
+    print(x);  // Виведе: 2
+    return 0;
+end</code></pre>
+            </section>
+
+            <section id="install">
+                <h2>Встановлення</h2>
+                
+                <h3 id="rust">Rust версія</h3>
+                <p><strong>Вимоги:</strong></p>
+                <ul>
+                    <li>Rust 1.70+ (рекомендовано остання стабільна версія)</li>
+                    <li>Cargo (входить до складу Rust)</li>
+                    <li>GCC для компіляції згенерованого C коду</li>
+                </ul>
+                
+                <p><strong>Збірка:</strong></p>
+                <pre><code># Клонувати репозиторій
+git clone https://github.com/your-repo/cyberl.git
+cd cyberl
+
+# Зібрати проект
+cargo build --release</code></pre>
+
+                <h3 id="java">Java версія</h3>
+                <p><strong>Вимоги:</strong></p>
+                <ul>
+                    <li>Java 11 або новіша</li>
+                    <li>Maven 3.6+</li>
+                    <li>GCC для компіляції згенерованого C коду</li>
+                </ul>
+                
+                <p><strong>Збірка:</strong></p>
+                <pre><code># Перейти до Java реалізації
+cd java-impl
+
+# Зібрати проект
+mvn clean package</code></pre>
+            </section>
+
+            <section id="quickstart">
+                <h2>Швидкий старт</h2>
+                
+                <h3>Використання Rust версії</h3>
+                <pre><code># 1. Створіть файл hello.cyberl
+fn main() int =
+    print(42);
+    return 0;
+end
+
+# 2. Скомпілюйте програму CyberL в C
+cargo run -- hello.cyberl
+
+# 3. Скомпілюйте C код в виконуваний файл
+gcc out.c -o program
+
+# 4. Запустіть програму
+./program
+# Вивід: 42</code></pre>
+
+                <h3>Використання Java версії</h3>
+                <pre><code># 1. Використайте скрипт компіляції (компілює і запускає)
+cd java-impl
+./compile.sh hello.cyberl
+
+# Або вручну:
+java -jar target/cyberl-compiler-1.0.0-jar-with-dependencies.jar hello.cyberl
+gcc out.c -o program && ./program</code></pre>
+            </section>
+
+            <section id="next-steps">
+                <h2>Наступні кроки</h2>
+                <div class="cards">
+                    <a href="tutorial.html" class="card">
+                        <h3>📖 Посібник</h3>
+                        <p>Покрокове навчання основам мови CyberL</p>
+                    </a>
+                    <a href="reference.html" class="card">
+                        <h3>📚 Довідник мови</h3>
+                        <p>Повний опис синтаксису та можливостей</p>
+                    </a>
+                    <a href="examples.html" class="card">
+                        <h3>💻 Приклади</h3>
+                        <p>Реальні програми на CyberL</p>
+                    </a>
+                    <a href="changelog.html" class="card">
+                        <h3>📝 Changelog</h3>
+                        <p>Історія змін та майбутні плани розвитку</p>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 CyberL. Ліцензія MIT.</p>
+            <p>Створено з ❤️ для вивчення компіляторів</p>
+        </div>
+    </footer>
+</body>
+</html>
+

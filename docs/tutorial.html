@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Посібник - CyberL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">CyberL</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="tutorial.html" class="active">Посібник</a></li>
+                <li><a href="reference.html">Довідник</a></li>
+                <li><a href="examples.html">Приклади</a></li>
+                <li><a href="changelog.html">Changelog</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Зміст</h3>
+                <ul>
+                    <li><a href="#intro">Вступ</a></li>
+                    <li><a href="#hello">Hello World</a></li>
+                    <li><a href="#functions">Функції</a></li>
+                    <li><a href="#variables">Змінні</a></li>
+                    <li><a href="#arithmetic">Арифметика</a></li>
+                    <li><a href="#calls">Виклики функцій</a></li>
+                    <li><a href="#print">Функція print</a></li>
+                    <li><a href="#comments">Коментарі</a></li>
+                    <li><a href="#compilation">Компіляція</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <h1>Посібник з CyberL</h1>
+            <p class="lead">Покрокове введення в програмування на мові CyberL</p>
+
+            <section id="intro">
+                <h2>Вступ</h2>
+                <p>Цей посібник допоможе вам швидко розпочати програмування на CyberL. 
+                   Ми розглянемо всі основні концепції мови від найпростіших до більш складних.</p>
+                
+                <div class="note">
+                    <strong>Примітка:</strong>
+                    Переконайтеся, що ви встановили компілятор CyberL (Rust або Java версію) 
+                    та GCC перед початком роботи.
+                </div>
+            </section>
+
+            <section id="hello">
+                <h2>Hello World</h2>
+                <p>Кожна програма на CyberL повинна мати функцію <code>main</code>, яка є точкою входу:</p>
+                
+                <pre><code>fn main() int =
+    print(42);
+    return 0;
+end</code></pre>
+
+                <p>Розберемо цей код:</p>
+                <ul>
+                    <li><code>fn main() int =</code> — оголошення функції <code>main</code>, яка повертає <code>int</code></li>
+                    <li><code>print(42);</code> — виведення числа 42 на екран</li>
+                    <li><code>return 0;</code> — повернення значення 0 (код успіху)</li>
+                    <li><code>end</code> — кінець функції</li>
+                </ul>
+
+                <h3>Компіляція та запуск</h3>
+                <p><strong>Rust версія:</strong></p>
+                <pre><code>cargo run -- hello.cyberl
+gcc out.c -o program
+./program</code></pre>
+
+                <p><strong>Java версія:</strong></p>
+                <pre><code>cd java-impl
+./compile.sh hello.cyberl</code></pre>
+
+                <p><strong>Вивід:</strong></p>
+                <pre><code>42</code></pre>
+            </section>
+
+            <section id="functions">
+                <h2>Функції</h2>
+                <p>Функції в CyberL оголошуються за допомогою ключового слова <code>fn</code>:</p>
+
+                <h3>Проста функція</h3>
+                <pre><code>fn square(x int) int =
+    return x * x;
+end
+
+fn main() int =
+    let result int = square(5);
+    print(result);  // Виведе: 25
+    return 0;
+end</code></pre>
+
+                <h3>Функція з кількома параметрами</h3>
+                <pre><code>fn add(a int, b int) int =
+    return a + b;
+end
+
+fn main() int =
+    let sum int = add(10, 20);
+    print(sum);  // Виведе: 30
+    return 0;
+end</code></pre>
+
+                <div class="tip">
+                    <strong>Порада:</strong>
+                    Всі параметри функції повинні мати явно вказаний тип. 
+                    Наразі CyberL підтримує лише тип <code>int</code>.
+                </div>
+
+                <h3>Синтаксис функції</h3>
+                <pre><code>fn назва_функції(параметр1 тип, параметр2 тип) тип_повернення =
+    // тіло функції
+    return значення;
+end</code></pre>
+            </section>
+
+            <section id="variables">
+                <h2>Змінні</h2>
+                <p>Змінні оголошуються за допомогою ключового слова <code>let</code>:</p>
+
+                <pre><code>fn main() int =
+    let x int = 10;
+    let y int = 20;
+    let sum int = x + y;
+    print(sum);  // Виведе: 30
+    return 0;
+end</code></pre>
+
+                <h3>Правила для змінних</h3>
+                <ul>
+                    <li>Кожна змінна повинна мати явно вказаний тип</li>
+                    <li>Змінна повинна бути ініціалізована при оголошенні</li>
+                    <li>Імена змінних можуть містити літери, цифри та підкреслення</li>
+                    <li>Ім'я змінної повинно починатися з літери або підкреслення</li>
+                </ul>
+
+                <h3>Синтаксис оголошення</h3>
+                <pre><code>let ім'я_змінної тип = вираз;</code></pre>
+
+                <div class="warning">
+                    <strong>Важливо:</strong>
+                    Змінні в CyberL є незмінними (immutable). Після ініціалізації їх значення не можна змінити.
+                </div>
+            </section>
+
+            <section id="arithmetic">
+                <h2>Арифметичні операції</h2>
+                <p>CyberL підтримує чотири основні арифметичні операції:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Операція</th>
+                            <th>Оператор</th>
+                            <th>Приклад</th>
+                            <th>Результат</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Додавання</td>
+                            <td><code>+</code></td>
+                            <td><code>5 + 3</code></td>
+                            <td>8</td>
+                        </tr>
+                        <tr>
+                            <td>Віднімання</td>
+                            <td><code>-</code></td>
+                            <td><code>5 - 3</code></td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Множення</td>
+                            <td><code>*</code></td>
+                            <td><code>5 * 3</code></td>
+                            <td>15</td>
+                        </tr>
+                        <tr>
+                            <td>Ділення</td>
+                            <td><code>/</code></td>
+                            <td><code>6 / 3</code></td>
+                            <td>2</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Пріоритет операцій</h3>
+                <p>CyberL дотримується стандартних математичних правил пріоритету:</p>
+                <ul>
+                    <li><code>*</code> та <code>/</code> мають вищий пріоритет</li>
+                    <li><code>+</code> та <code>-</code> мають нижчий пріоритет</li>
+                    <li>Використовуйте дужки <code>()</code> для зміни порядку обчислення</li>
+                </ul>
+
+                <h3>Приклади</h3>
+                <pre><code>fn main() int =
+    // Множення виконується першим
+    let a int = 2 + 3 * 4;
+    print(a);  // Виведе: 14
+
+    // Дужки змінюють порядок
+    let b int = (2 + 3) * 4;
+    print(b);  // Виведе: 20
+
+    // Складний вираз
+    let c int = 10 / 2 + 3 * 4 - 1;
+    print(c);  // Виведе: 16 (5 + 12 - 1)
+
+    return 0;
+end</code></pre>
+            </section>
+
+            <section id="calls">
+                <h2>Виклики функцій</h2>
+                <p>Функції можна викликати, передаючи їм аргументи:</p>
+
+                <h3>Виклик з літералами</h3>
+                <pre><code>fn multiply(a int, b int) int =
+    return a * b;
+end
+
+fn main() int =
+    let result int = multiply(5, 7);
+    print(result);  // Виведе: 35
+    return 0;
+end</code></pre>
+
+                <h3>Виклик зі змінними</h3>
+                <pre><code>fn main() int =
+    let x int = 10;
+    let y int = 20;
+    let result int = multiply(x, y);
+    print(result);  // Виведе: 200
+    return 0;
+end</code></pre>
+
+                <h3>Вкладені виклики</h3>
+                <pre><code>fn add(a int, b int) int =
+    return a + b;
+end
+
+fn multiply(a int, b int) int =
+    return a * b;
+end
+
+fn main() int =
+    // Спочатку обчислюються add(2, 3) та add(4, 5)
+    let result int = multiply(add(2, 3), add(4, 5));
+    print(result);  // Виведе: 45 (5 * 9)
+    return 0;
+end</code></pre>
+
+                <div class="note">
+                    <strong>Примітка:</strong>
+                    Кількість та типи аргументів повинні точно відповідати параметрам функції.
+                </div>
+            </section>
+
+            <section id="print">
+                <h2>Функція print</h2>
+                <p><code>print()</code> — це вбудована функція для виведення цілих чисел:</p>
+
+                <pre><code>fn main() int =
+    print(42);
+    
+    let x int = 100;
+    print(x);
+    
+    print(10 + 20);
+    
+    return 0;
+end</code></pre>
+
+                <p><strong>Вивід:</strong></p>
+                <pre><code>42
+100
+30</code></pre>
+
+                <h3>Особливості print</h3>
+                <ul>
+                    <li>Приймає один аргумент типу <code>int</code></li>
+                    <li>Виводить значення та переходить на новий рядок</li>
+                    <li>Можна передавати як змінні, так і вирази</li>
+                </ul>
+            </section>
+
+            <section id="comments">
+                <h2>Коментарі</h2>
+                <p>Коментарі допомагають пояснити код. В CyberL використовуються однорядкові коментарі:</p>
+
+                <pre><code>// Це коментар - він ігнорується компілятором
+
+fn main() int =
+    // Оголошуємо змінну
+    let x int = 42;
+    
+    print(x);  // Виводимо значення
+    
+    // Повертаємо код успіху
+    return 0;
+end</code></pre>
+
+                <p>Коментарі починаються з <code>//</code> і продовжуються до кінця рядка.</p>
+            </section>
+
+            <section id="compilation">
+                <h2>Процес компіляції</h2>
+                <p>CyberL — це компільована мова, яка перетворює код у C, а потім в виконуваний файл:</p>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>1. Вихідний код</h3>
+                        <p>Файл <code>.cyberl</code> з вашим кодом</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>2. CyberL → C</h3>
+                        <p>Компілятор генерує <code>out.c</code></p>
+                    </div>
+                    <div class="info-card">
+                        <h3>3. C → Бінарник</h3>
+                        <p>GCC компілює в <code>program</code></p>
+                    </div>
+                    <div class="info-card">
+                        <h3>4. Виконання</h3>
+                        <p>Запуск програми <code>./program</code></p>
+                    </div>
+                </div>
+
+                <h3>Помилки компіляції</h3>
+                <p>Компілятор CyberL може видати помилки на різних етапах:</p>
+
+                <h4>Лексичні помилки</h4>
+                <pre><code>Error: Unknown character '@' at line 3, column 5</code></pre>
+
+                <h4>Синтаксичні помилки</h4>
+                <pre><code>Error: Expected ';' but got 'end' at line 5, column 1</code></pre>
+
+                <h4>Помилки типів</h4>
+                <pre><code>Error: Unknown function: foo</code></pre>
+                <pre><code>Error: main function not found</code></pre>
+            </section>
+
+            <section id="complete-example">
+                <h2>Повний приклад</h2>
+                <p>Давайте об'єднаємо все, що ми вивчили:</p>
+
+                <pre><code>// Програма для обчислення площі та периметра прямокутника
+
+fn area(width int, height int) int =
+    return width * height;
+end
+
+fn perimeter(width int, height int) int =
+    return 2 * (width + height);
+end
+
+fn main() int =
+    // Розміри прямокутника
+    let w int = 10;
+    let h int = 5;
+    
+    // Обчислюємо площу
+    let a int = area(w, h);
+    print(a);  // Виведе: 50
+    
+    // Обчислюємо периметр
+    let p int = perimeter(w, h);
+    print(p);  // Виведе: 30
+    
+    return 0;
+end</code></pre>
+            </section>
+
+            <section id="next">
+                <h2>Наступні кроки</h2>
+                <div class="cards">
+                    <a href="reference.html" class="card">
+                        <h3>📚 Довідник мови</h3>
+                        <p>Детальний опис синтаксису та граматики</p>
+                    </a>
+                    <a href="examples.html" class="card">
+                        <h3>💻 Приклади</h3>
+                        <p>Більше реальних програм на CyberL</p>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 CyberL. Ліцензія MIT.</p>
+            <p>Створено з ❤️ для вивчення компіляторів</p>
+        </div>
+    </footer>
+</body>
+</html>
+

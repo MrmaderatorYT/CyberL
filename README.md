@@ -20,8 +20,10 @@ CyberL — це проста мова програмування, яка ком�
 
 - ✅ Функції з параметрами
 - ✅ Локальні змінні (`let`)
-- ✅ Тип `int` (цілі числа)
+- ✅ Типи: `int` (цілі числа), `bool` (булеві значення) 🆕
 - ✅ Арифметичні операції: `+`, `-`, `*`, `/`
+- ✅ Оператори порівняння: `==`, `!=`, `<`, `<=`, `>`, `>=` 🆕
+- ✅ Умовний оператор `if-else` 🆕
 - ✅ Виклики функцій
 - ✅ Вбудована функція `print()`
 - ✅ Коментарі: `// коментар`
@@ -73,15 +75,28 @@ gcc out.c -o program && ./program
 ## Приклад коду
 
 ```cyberl
-fn add(a int, b int) int =
-    return a + b;
+fn max(a int, b int) int =
+    if a > b then
+        return a;
+    else
+        return b;
+    end
+end
+
+fn is_positive(x int) bool =
+    return x > 0;
 end
 
 fn main() int =
-    let x int = add(1, 1);
-    let y int = add(x, 3);
-    print(y);  // Виведе: 5
-    print(x);  // Виведе: 2
+    let x int = 10;
+    let y int = 20;
+    let maximum int = max(x, y);
+    print(maximum);  // Виведе: 20
+    
+    if is_positive(x) then
+        print(1);  // Виведе: 1
+    end
+    
     return 0;
 end
 ```

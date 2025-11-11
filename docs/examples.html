@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приклади - CyberL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">CyberL</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="tutorial.html">Посібник</a></li>
+                <li><a href="reference.html">Довідник</a></li>
+                <li><a href="examples.html" class="active">Приклади</a></li>
+                <li><a href="changelog.html">Changelog</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Приклади</h3>
+                <ul>
+                    <li><a href="#hello">Hello World</a></li>
+                    <li><a href="#arithmetic">Арифметика</a></li>
+                    <li><a href="#functions">Функції</a></li>
+                    <li><a href="#fibonacci">Фібоначчі</a></li>
+                    <li><a href="#calculator">Калькулятор</a></li>
+                    <li><a href="#factorial">Факторіал</a></li>
+                    <li><a href="#power">Степінь</a></li>
+                    <li><a href="#gcd">НСД</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <h1>Приклади програм на CyberL</h1>
+            <p class="lead">Колекція практичних прикладів для вивчення мови</p>
+
+            <section id="hello">
+                <h2>Hello World</h2>
+                <p>Найпростіша програма на CyberL:</p>
+                <pre><code>fn main() int =
+    print(42);
+    return 0;
+end</code></pre>
+
+                <p><strong>Вивід:</strong></p>
+                <pre><code>42</code></pre>
+
+                <h3>Пояснення</h3>
+                <ul>
+                    <li><code>fn main() int</code> — оголошення функції main з типом повернення int</li>
+                    <li><code>print(42)</code> — виведення числа 42</li>
+                    <li><code>return 0</code> — повернення коду успіху</li>
+                    <li><code>end</code> — кінець функції</li>
+                </ul>
+            </section>
+
+            <section id="arithmetic">
+                <h2>Арифметичні операції</h2>
+                <p>Демонстрація всіх арифметичних операцій:</p>
+                <pre><code>// Демонстрація арифметичних операцій
+
+fn calculate(a int, b int) int =
+    let sum int = a + b;
+    let diff int = a - b;
+    let prod int = a * b;
+    return prod;
+end
+
+fn main() int =
+    let x int = 10;
+    let y int = 3;
+    let result int = calculate(x, y);
+    print(result);
+    
+    let complex int = 2 + 3 * 4 - 1;
+    print(complex);
+    
+    return 0;
+end</code></pre>
+
+                <p><strong>Вивід:</strong></p>
+                <pre><code>30
+13</code></pre>
+
+                <h3>Пояснення</h3>
+                <ul>
+                    <li>Функція <code>calculate</code> виконує кілька операцій над параметрами</li>
+                    <li>У змінній <code>result</code> зберігається добуток <code>x * y = 30</code></li>
+                    <li>Вираз <code>2 + 3 * 4 - 1</code> обчислюється як <code>2 + 12 - 1 = 13</code></li>
+                    <li>Множення виконується першим через вищий пріоритет</li>
+                </ul>
+            </section>
+
+            <section id="functions">
+                <h2>Робота з функціями</h2>
+                <p>Приклад програми з декількома функціями:</p>
+                <pre><code>// Комплексний приклад з декількома функціями
+
+fn multiply(a int, b int) int =
+    return a * b;
+end
+
+fn divide(a int, b int) int =
+    return a / b;
+end
+
+fn compute(x int, y int, z int) int =
+    let prod int = multiply(x, y);
+    let quot int = divide(prod, z);
+    return quot + 1;
+end
+
+fn main() int =
+    let result1 int = compute(10, 5, 2);
+    print(result1);
+    
+    let result2 int = multiply(7, 8);
+    print(result2);
+    
+    let expr int = 3 * 4 + 2 * 5;
+    print(expr);
+    
+    return 0;
+end</code></pre>
+
+                <p><strong>Вивід:</strong></p>
+                <pre><code>26
+56
+22</code></pre>
+
+                <h3>Покрокове виконання</h3>
+                <ol>
+                    <li><code>compute(10, 5, 2)</code>:
+                        <ul>
+                            <li><code>prod = multiply(10, 5) = 50</code></li>
+                            <li><code>quot = divide(50, 2) = 25</code></li>
+                            <li><code>return 25 + 1 = 26</code></li>
+                        </ul>
+                    </li>
+                    <li><code>multiply(7, 8) = 56</code></li>
+                    <li><code>3 * 4 + 2 * 5 = 12 + 10 = 22</code></li>
+                </ol>
+            </section>
+
+            <section id="fibonacci">
+                <h2>Числа Фібоначчі (спрощена версія)</h2>
+                <p>Через відсутність циклів, це спрощена версія:</p>
+                <pre><code>// Обчислення чисел Фібоначчі (без циклів)
+
+fn fib5() int =
+    // F(5) = 0, 1, 1, 2, 3, 5
+    return 5;
+end
+
+fn fib10() int =
+    // F(10) = 55 (якби мали цикли)
+    return 55;
+end
+
+fn main() int =
+    let n1 int = fib5();
+    let n2 int = fib10();
+    print(n1);
+    print(n2);
+    return 0;
+end</code></pre>
+
+                <p><strong>Вивід:</strong></p>
+                <pre><code>5
+55</code></pre>
+
+                <div class="note">
+                    <strong>Примітка:</strong>
+                    Через відсутність циклів та умовних операторів, ми не можемо реалізувати 
+                    справжній обчислювач Фібоначчі. Цей приклад демонструє структуру програми.
+                </div>
+            </section>
+
+            <section id="calculator">
+                <h2>Простий калькулятор</h2>
+                <p>Набір функцій для базових обчислень:</p>
+                <pre><code>// Простий калькулятор
+
+fn add(a int, b int) int =
+    return a + b;
+end
+
+fn subtract(a int, b int) int =
+    return a - b;
+end
+
+fn multiply(a int, b int) int =
+    return a * b;
+end
+
+fn divide(a int, b int) int =
+    return a / b;
+end
+
+fn main() int =
+    let a int = 100;
+    let b int = 20;
+    
+    print(add(a, b));       // 120
+    print(subtract(a, b));  // 80
+    print(multiply(a, b));  // 2000
+    print(divide(a, b));    // 5
+    
+    return 0;
+end</code></pre>
+
+                <p><strong>Вивід:</strong></p>
+                <pre><code>120
+80
+2000
+5</code></pre>
+            </section>
+
+            <section id="factorial">
+                <h2>Факторіал (обмежена версія)</h2>
+                <p>Обчислення факторіалу без рекурсії та циклів:</p>
+                <pre><code>// Факторіал малих чисел (без циклів)
+
+fn factorial3() int =
+    // 3! = 1 * 2 * 3
+    let step1 int = 1 * 2;
+    let step2 int = step1 * 3;
+    return step2;
+end
+
+fn factorial5() int =
+    // 5! = 1 * 2 * 3 * 4 * 5
+    let step1 int = 1 * 2;
+    let step2 int = step1 * 3;
+    let step3 int = step2 * 4;
+    let step4 int = step3 * 5;
+    return step4;
+end
+
+fn main() int =
+    let f3 int = factorial3();
+    let f5 int = factorial5();
+    
+    print(f3);  // 6
+    print(f5);  // 120
+    
+    return 0;
+end</code></pre>
+
+                <p><strong>Вивід:</strong></p>
+                <pre><code>6
+120</code></pre>
+
+                <h3>Математика</h3>
+                <ul>
+                    <li>3! = 1 × 2 × 3 = 6</li>
+                    <li>5! = 1 × 2 × 3 × 4 × 5 = 120</li>
+                </ul>
+            </section>
+
+            <section id="power">
+                <h2>Піднесення до степеня</h2>
+                <p>Обчислення степеня через послідовне множення:</p>
+                <pre><code>// Піднесення до степеня (фіксованого)
+
+fn square(x int) int =
+    return x * x;
+end
+
+fn cube(x int) int =
+    return x * x * x;
+end
+
+fn power4(x int) int =
+    let x2 int = square(x);
+    return square(x2);
+end
+
+fn main() int =
+    let base int = 3;
+    
+    print(square(base));   // 3^2 = 9
+    print(cube(base));     // 3^3 = 27
+    print(power4(base));   // 3^4 = 81
+    
+    return 0;
+end</code></pre>
+
+                <p><strong>Вивід:</strong></p>
+                <pre><code>9
+27
+81</code></pre>
+
+                <h3>Обчислення</h3>
+                <ul>
+                    <li>3² = 9</li>
+                    <li>3³ = 27</li>
+                    <li>3⁴ = (3²)² = 9² = 81</li>
+                </ul>
+            </section>
+
+            <section id="gcd">
+                <h2>НСД (найбільший спільний дільник)</h2>
+                <p>Спрощена версія без рекурсії:</p>
+                <pre><code>// НСД через віднімання (без циклів, обмежена версія)
+
+fn gcd_step(a int, b int) int =
+    // Один крок алгоритму Евкліда
+    // Зазвичай це було б у циклі
+    return a - b;
+end
+
+fn gcd_48_18() int =
+    // НСД(48, 18) через послідовні віднімання
+    let step1 int = 48 - 18;  // 30
+    let step2 int = step1 - 18;  // 12
+    let step3 int = 18 - step2;  // 6
+    let step4 int = step2 - step3;  // 6
+    // НСД = 6
+    return step3;
+end
+
+fn main() int =
+    let result int = gcd_48_18();
+    print(result);  // 6
+    
+    // Перевірка: 48 = 6 * 8, 18 = 6 * 3
+    let check1 int = result * 8;
+    let check2 int = result * 3;
+    print(check1);  // 48
+    print(check2);  // 18
+    
+    return 0;
+end</code></pre>
+
+                <p><strong>Вивід:</strong></p>
+                <pre><code>6
+48
+18</code></pre>
+
+                <h3>Пояснення</h3>
+                <p>НСД(48, 18) = 6, тому що:</p>
+                <ul>
+                    <li>48 = 6 × 8</li>
+                    <li>18 = 6 × 3</li>
+                    <li>6 — найбільше число, що ділить обидва числа</li>
+                </ul>
+            </section>
+
+            <section id="complex">
+                <h2>Складний приклад</h2>
+                <p>Програма з багатьма функціями та обчисленнями:</p>
+                <pre><code>// Складна програма з багатьма обчисленнями
+
+fn double(x int) int =
+    return x + x;
+end
+
+fn triple(x int) int =
+    return x + x + x;
+end
+
+fn sum_of_squares(a int, b int) int =
+    let a_sq int = a * a;
+    let b_sq int = b * b;
+    return a_sq + b_sq;
+end
+
+fn average(a int, b int) int =
+    let sum int = a + b;
+    return sum / 2;
+end
+
+fn complex_calculation(x int, y int) int =
+    let doubled_x int = double(x);
+    let tripled_y int = triple(y);
+    let sum int = doubled_x + tripled_y;
+    let avg int = average(doubled_x, tripled_y);
+    return sum - avg;
+end
+
+fn main() int =
+    let x int = 5;
+    let y int = 3;
+    
+    print(double(x));           // 10
+    print(triple(y));           // 9
+    print(sum_of_squares(x, y)); // 25 + 9 = 34
+    print(average(x, y));       // (5 + 3) / 2 = 4
+    
+    let result int = complex_calculation(x, y);
+    print(result);              // (10 + 9) - ((10 + 9) / 2) = 19 - 9 = 10
+    
+    return 0;
+end</code></pre>
+
+                <p><strong>Вивід:</strong></p>
+                <pre><code>10
+9
+34
+4
+10</code></pre>
+
+                <h3>Покрокове виконання complex_calculation(5, 3)</h3>
+                <ol>
+                    <li><code>doubled_x = double(5) = 10</code></li>
+                    <li><code>tripled_y = triple(3) = 9</code></li>
+                    <li><code>sum = 10 + 9 = 19</code></li>
+                    <li><code>avg = average(10, 9) = 19 / 2 = 9</code></li>
+                    <li><code>return 19 - 9 = 10</code></li>
+                </ol>
+            </section>
+
+            <section id="geometry">
+                <h2>Геометричні обчислення</h2>
+                <p>Програма для обчислення площ та периметрів:</p>
+                <pre><code>// Геометричні обчислення
+
+fn rectangle_area(width int, height int) int =
+    return width * height;
+end
+
+fn rectangle_perimeter(width int, height int) int =
+    return 2 * (width + height);
+end
+
+fn square_area(side int) int =
+    return side * side;
+end
+
+fn square_perimeter(side int) int =
+    return 4 * side;
+end
+
+fn main() int =
+    // Прямокутник 10x5
+    let rect_w int = 10;
+    let rect_h int = 5;
+    print(rectangle_area(rect_w, rect_h));      // 50
+    print(rectangle_perimeter(rect_w, rect_h)); // 30
+    
+    // Квадрат зі стороною 7
+    let sq_side int = 7;
+    print(square_area(sq_side));      // 49
+    print(square_perimeter(sq_side)); // 28
+    
+    return 0;
+end</code></pre>
+
+                <p><strong>Вивід:</strong></p>
+                <pre><code>50
+30
+49
+28</code></pre>
+
+                <h3>Формули</h3>
+                <ul>
+                    <li>Площа прямокутника: S = width × height</li>
+                    <li>Периметр прямокутника: P = 2 × (width + height)</li>
+                    <li>Площа квадрата: S = side²</li>
+                    <li>Периметр квадрата: P = 4 × side</li>
+                </ul>
+            </section>
+
+            <section id="tips">
+                <h2>Поради по написанню програм</h2>
+                
+                <div class="tip">
+                    <strong>Порада 1: Розбивайте на функції</strong>
+                    <p>Розділяйте складну логіку на маленькі, зрозумілі функції. 
+                       Це робить код більш читабельним та легким для налагодження.</p>
+                </div>
+
+                <div class="tip">
+                    <strong>Порада 2: Використовуйте значущі імена</strong>
+                    <p>Давайте змінним та функціям описові імена: 
+                       <code>calculate_area</code> краще, ніж <code>calc</code> або <code>f1</code>.</p>
+                </div>
+
+                <div class="tip">
+                    <strong>Порада 3: Коментуйте складну логіку</strong>
+                    <p>Додавайте коментарі для пояснення нетривіальних обчислень 
+                       та бізнес-логіки.</p>
+                </div>
+
+                <div class="note">
+                    <strong>Примітка про обмеження:</strong>
+                    <p>Пам'ятайте, що CyberL не підтримує цикли, умовні оператори та рекурсію. 
+                       Це обмежує складність програм, але чудово підходить для навчання 
+                       основ компіляторів.</p>
+                </div>
+            </section>
+
+            <section id="next">
+                <h2>Що далі?</h2>
+                <div class="cards">
+                    <a href="tutorial.html" class="card">
+                        <h3>📖 Повернутися до посібника</h3>
+                        <p>Детальне пояснення синтаксису та концепцій</p>
+                    </a>
+                    <a href="reference.html" class="card">
+                        <h3>📚 Довідник мови</h3>
+                        <p>Повна специфікація мови CyberL</p>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 CyberL. Ліцензія MIT.</p>
+            <p>Створено з ❤️ для вивчення компіляторів</p>
+        </div>
+    </footer>
+</body>
+</html>
+
